@@ -55,10 +55,9 @@ def view_pending_tasks(tasks=tasks):
 
 def calculate_progress(tasks=tasks):
     if len(tasks) == 0:
-        progress = 0.0
-    else:
-        completed_count = sum(1 for task in tasks if task.get("completed", False))
-        progress = (completed_count / len(tasks)) * 100
-
-    print(f"Progress: {progress:.1f}%")
+        print("Progress: 0.0% (0/0 tasks completed)")
+        return 0
+    completed_tasks = sum(1 for task in tasks if task.get("completed", False))
+    progress = (completed_tasks / len(tasks)) * 100
+    print(f"Progress: {progress:.1f}% ({completed_tasks}/{len(tasks)} tasks completed)")
     return progress
